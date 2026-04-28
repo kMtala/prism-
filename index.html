@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRISM-R</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-orb orb-one" aria-hidden="true"></div>
+<div class="bg-orb orb-two" aria-hidden="true"></div>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header class="site-header">
+    <div class="brand-lockup">
+        <p class="eyebrow">Cognitive Research Interface</p>
+        <h1>PRISM-R</h1>
+        <p class="header-subtitle">Peripheral Vision Response Study</p>
+    </div>
+    <div class="header-badge">Smooth research flow</div>
+</header>
+
+<div id="app">
+
+    <!-- START -->
+    <section id="roleSelect" class="page active landing-page">
+        <div class="hero-grid">
+            <div class="hero-copy">
+                <p class="section-tag">Research Platform</p>
+                <h2>Are you ready to begin?</h2>
+                <p class="lead">Welcome, drivers!</p>
+                <p>In this experiment, you will explore how peripheral vision distortion affects risk perception and reaction time in driving-related situations. You will be presented with a series of visual tasks designed to simulate different visual conditions.</p>
+                <p>Your role is simple: stay focused, observe carefully, and respond as quickly and accurately as possible. All participants will go through the same set of conditions under a within-subjects design.</p>
+                <p>Please make sure you are in a comfortable, quiet room before starting.</p>
+                <p>Now, are you ready to see how your perception performs when the road conditions change?</p>
+                <p><strong>Start your engines—let’s begin! 🏁</strong></p>
+                <div class="btn-group">
+                    <button onclick="openRespondentFlow()">Start as Respondent</button>
+                    <button class="secondary" onclick="openAdminLogin()">Open Admin</button>
+                </div>
+            </div>
+
+            <div class="hero-panel">
+                <div class="panel-glow"></div>
+                <div class="hero-panel-card">
+                    <p class="mini-label">Session Flow</p>
+                    <div class="flow-list">
+                        <div class="flow-step">
+                            <span>01</span>
+                            <div>
+                                <h3>Quick onboarding</h3>
+                                <p>Collect respondent details and consent in a focused layout.</p>
+                            </div>
+                        </div>
+                        <div class="flow-step">
+                            <span>02</span>
+                            <div>
+                                <h3>Guided trials</h3>
+                                <p>Track time, level, and responses with clearer live feedback.</p>
+                            </div>
+                        </div>
+                        <div class="flow-step">
+                            <span>03</span>
+                            <div>
+                                <h3>Readable analytics</h3>
+                                <p>Review respondent summaries and per-set performance faster.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESPONDENT DETAILS -->
+    <section id="respondentInfo" class="page">
+        <p class="section-tag">Step 1</p>
+        <h2>Respondent Information</h2>
+        <p>Enter your details before starting the experiment.</p>
+
+        <div class="form-grid">
+            <label class="input-group" for="respondentName">
+                <span>Name</span>
+                <input id="respondentName" type="text" placeholder="Enter your full name">
+            </label>
+
+            <label class="input-group" for="respondentSection">
+                <span>Block / Section</span>
+                <select id="respondentSection">
+                    <option value="">Select your block / section</option>
+                    <option value="BS Psychology 2A">BS Psychology 2A</option>
+                    <option value="BS Psychology 2B">BS Psychology 2B</option>
+                    <option value="BA Psychology 2B">BA Psychology 2B</option>
+                </select>
+            </label>
+        </div>
+
+        <p id="formMessage" class="form-message"></p>
+
+        <div class="btn-group">
+            <button onclick="goToConsent()">Continue</button>
+            <button class="secondary" onclick="goHome()">Back</button>
+        </div>
+    </section>
+
+    <!-- CONSENT -->
+    <section id="consent" class="page">
+        <p class="section-tag">Step 2</p>
+        <h2>Terms and Conditions</h2>
+        <div class="instruction-copy">
+            <p>By continuing with this experiment, you indicate your voluntary consent to participate in this study. The task involves responding to visual stimuli presented under varying levels of peripheral vision distortion.</p>
+            <p>Participation is entirely voluntary. You may withdraw from the study at any time without penalty or loss of benefits. All collected data will be treated with strict confidentiality and will be used solely for academic and research purposes.</p>
+            <p>Some participants may experience mild visual discomfort or fatigue due to sustained visual attention. You may discontinue the task at any point should you feel any discomfort.</p>
+            <p>By selecting "I Agree," you confirm that you have read, understood, and agree to participate under the stated conditions.</p>
+        </div>
+        <div class="btn-group">
+            <button onclick="nextPage('instructions')">I Agree</button>
+            <button class="secondary" onclick="endExperiment()">I Do Not Agree</button>
+        </div>
+    </section>
+
+    <!-- INSTRUCTIONS -->
+    <section id="instructions" class="page">
+        <p class="section-tag">Step 3</p>
+        <h2>Instructions</h2>
+        <div class="instruction-copy">
+            <p>You will be presented with a series of driving-related scenarios under varying levels of peripheral vision distortion.</p>
+            <p>The experiment consists of three sets, each representing a different level of distortion (normal, moderate, and high), with 5 scenarios per set.</p>
+            <p>Please keep your eyes focused on the center of the screen and observe each scenario carefully with your peripheral vision only. Your task is to determine whether the situation is risky or not.</p>
+            <p>Respond as quickly and accurately as possible.</p>
+            <p>After each set, you will be asked to answer a questionnaire provided by the experimenters.</p>
+            <p><strong>Press spacebar to begin.</strong></p>
+        </div>
+        <button onclick="startExperiment()">Begin Experiment</button>
+    </section>
+
+    <!-- TRIAL -->
+    <section id="trial" class="page">
+        <div class="trial-shell">
+            <div class="trial-status">
+                <p id="setLabel">Level: Normal Distortion</p>
+                <p id="trialProgress">Trial 1 of 5</p>
+                <p id="timerText">15s left</p>
+            </div>
+            <div class="progress-shell" aria-hidden="true">
+                <div id="trialProgressBar" class="progress-bar"></div>
+            </div>
+
+            <p class="trial-prompt">Focus on the center marker and answer whether the scenario is risky or not risky.</p>
+
+            <div class="trial-layout">
+                <div class="video-panel">
+                    <p>Left video</p>
+                    <video id="leftVideo" autoplay muted playsinline loop></video>
+                </div>
+
+                <div class="focus-column">
+                    <div class="center-box" aria-hidden="true">+</div>
+                    <p class="focus-label">Look here</p>
+                </div>
+
+                <div class="video-panel">
+                    <p>Right video</p>
+                    <video id="rightVideo" autoplay muted playsinline loop></video>
+                </div>
+            </div>
+
+            <div class="response-panel">
+                <h2>Your Answer</h2>
+                <p>Select whether the scenario appears risky or not risky.</p>
+                <div class="btn-group response-buttons">
+                    <button id="riskyBtn" onclick="saveResponse('risky')">Risky (R)</button>
+                    <button id="notRiskyBtn" class="secondary" onclick="saveResponse('not_risky')">Not Risky (N)</button>
+                </div>
+                <div class="shortcut-row" aria-hidden="true">
+                    <span class="shortcut-pill">R = Risky</span>
+                    <span class="shortcut-pill">N = Not Risky</span>
+                </div>
+                <p id="responseHint">You can click a button or press R / N on the keyboard.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SET BREAK -->
+    <section id="setBreak" class="page">
+        <p class="section-tag">Checkpoint</p>
+        <h2 id="setBreakTitle">Set Complete</h2>
+        <p id="setBreakText">Please answer the questionnaire provided by the experimenters before continuing to the next set.</p>
+        <div class="btn-group">
+            <button id="continueSetBtn" onclick="continueToNextSet()">Continue</button>
+            <button class="secondary" onclick="endExperiment()">End Session</button>
+        </div>
+    </section>
+
+    <!-- END -->
+    <section id="end" class="page">
+        <p class="section-tag">Complete</p>
+        <h2>Thank you for participating!</h2>
+        <p id="endMessage">Your responses have been recorded.</p>
+        <div class="btn-group">
+            <button onclick="openRespondentFlow()">Add Another Respondent</button>
+            <button class="secondary" onclick="openAdminLogin()">View Admin Dashboard</button>
+        </div>
+    </section>
+
+    <!-- ADMIN LOGIN -->
+    <section id="adminLogin" class="page">
+        <p class="section-tag">Secure Access</p>
+        <h2>Admin Login</h2>
+        <p>Enter the admin credentials to open the dashboard.</p>
+
+        <div class="form-grid single-column">
+            <label class="input-group" for="adminEmail">
+                <span>Email</span>
+                <input id="adminEmail" type="text" placeholder="Enter admin email">
+            </label>
+
+            <label class="input-group" for="adminPassword">
+                <span>Password</span>
+                <input id="adminPassword" type="password" placeholder="Enter admin password">
+            </label>
+        </div>
+
+        <p id="adminLoginMessage" class="form-message"></p>
+
+        <div class="btn-group">
+            <button onclick="submitAdminLogin()">Login</button>
+            <button class="secondary" onclick="goHome()">Back</button>
+        </div>
+    </section>
+
+    <!-- ADMIN -->
+    <section id="adminDashboard" class="page admin-page">
+            <div class="admin-header">
+                <div>
+                    <h2>Admin Dashboard</h2>
+                    <p>View respondent results, averages, and correct or incorrect answers for each trial.</p>
+                    <p id="syncStatus" class="sync-status">Cloud Status: Initializing...</p>
+                </div>
+                <div class="btn-group">
+                    <button id="refreshDataBtn" onclick="renderAdminDashboard()">Refresh Data</button>
+                    <button class="secondary" onclick="logoutAdmin()">Logout</button>
+                    <button class="secondary" onclick="goHome()">Back</button>
+                </div>
+            </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Respondents</h3>
+                <p id="totalRespondents">0</p>
+                <span class="stat-footnote">Sessions recorded</span>
+            </div>
+            <div class="stat-card">
+                <h3>Average Accuracy</h3>
+                <p id="averageAccuracy">0%</p>
+                <span class="stat-footnote">Across all trials</span>
+            </div>
+            <div class="stat-card">
+                <h3>Average Response Time</h3>
+                <p id="averageRt">0.00s</p>
+                <span class="stat-footnote">Mean reaction speed</span>
+            </div>
+        </div>
+
+        <div class="admin-card">
+            <h3>Per-Set Performance</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Set</th>
+                            <th>Total Trials</th>
+                            <th>Correct</th>
+                            <th>Accuracy</th>
+                            <th>Average RT</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminSetSummaryBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="admin-grid">
+            <div class="admin-card">
+                <h3>Respondent Summary</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Block / Section</th>
+                                <th>Trials</th>
+                                <th>Normal</th>
+                                <th>Moderate</th>
+                                <th>High</th>
+                                <th>Accuracy</th>
+                                <th>Average RT</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminSessionsBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="admin-card full-width">
+                <h3>Selected Respondent Results</h3>
+                <p id="selectedRespondentTitle">Choose a respondent from the list above to view the full results.</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Set</th>
+                                <th>Trial</th>
+                                <th>Scenario</th>
+                                <th>Correct Answer</th>
+                                <th>Answer</th>
+                                <th>Status</th>
+                                <th>RT</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminResponsesBody"></tbody>
+                    </table>
+                </div>
+                <p id="adminEmptyState" class="empty-state">No respondent data yet.</p>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
